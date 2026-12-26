@@ -7,10 +7,15 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test bridge.test.mjs"
+    "test": "node --test bridge.test.mjs",
+    "bundle": "node bundle.mjs",
+    "test:bundle": "node --test bundle.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
     "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
   }
 }

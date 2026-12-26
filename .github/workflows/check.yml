@@ -1,20 +1,71 @@
 name: WebMCP and skill
-on: [push, pull_request]
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test
-      - run: npm ci --ignore-scripts && npm test
+      - name: Validate source and checked-in ZIP
+        run: npm test
+      - name: Test the optional local bridge
+        run: npm ci --ignore-scripts && npm test
         working-directory: bridge
+      - name: Stage the single-skill archive
+        run: |
+          npm run build
+          git diff --exit-code -- skills/smartrosary-webmcp.zip
+          npm run bundle --prefix bridge
+          npm run test:bundle --prefix bridge
+          cp skills/smartrosary-webmcp.zip dist/
+          cd dist
+          sha256sum smartrosary-webmcp.zip smartrosary-codex.zip > SHA256SUMS
+          unzip -t smartrosary-webmcp.zip
+          unzip -t smartrosary-codex.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: smartrosary-webmcp
-          path: skills/smartrosary-webmcp.zip
+          name: skill-staging
+          path: |
+            dist/smartrosary-webmcp.zip
+            dist/smartrosary-codex.zip
+            dist/SHA256SUMS
           if-no-files-found: error
+      - name: Check release version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: skill-staging
+      - name: Publish the verified skill on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Smart Rosary Skill $GITHUB_REF_NAME" \
+            --notes "Download **smartrosary-codex.zip** for the skill, local bridge and desktop setup. Extract everything and open Start.html. For skill import alone, choose **smartrosary-webmcp.zip**. [Installation and usage](https://drlechk.github.io/smartrosary-howto/howto/dashboard-en.html#webmcp-skill) · [Optional local Codex bridge](https://github.com/drlechk/smartrosary-mcp#optional-local-bridge-for-codex)" \
+            smartrosary-webmcp.zip smartrosary-codex.zip SHA256SUMS

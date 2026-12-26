@@ -2,7 +2,7 @@
 
 This repository supplies the five browser tools for the [Dashboard](https://drlechk.github.io/smartrosary-dashboard/) and the **Smart Rosary** skill for AI assistants.
 
-[Download the skill ZIP](https://raw.githubusercontent.com/drlechk/smartrosary-mcp/main/skills/smartrosary-webmcp.zip) · [Read the instructions](skills/smartrosary-webmcp/SKILL.md) · [Setup and examples](https://drlechk.github.io/smartrosary-howto/howto/dashboard-en.html#webmcp-skill)
+[Download the skill ZIP](https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-webmcp.zip) · [Read the instructions](skills/smartrosary-webmcp/SKILL.md) · [Setup and examples](https://drlechk.github.io/smartrosary-howto/howto/dashboard-en.html#webmcp-skill)
 
 ## Install
 
@@ -11,6 +11,8 @@ Upload the single-skill ZIP where supported. For folder imports such as Gemini A
 Connect the Rosary in the Dashboard and grant WebMCP access for that session. The skill alone provides no access to the browser. Do not enter the Dashboard URL as a remote MCP endpoint. Start with a read-only battery query. The two write tools require confirmation in the Dashboard.
 
 ## Optional local bridge for Codex
+
+[Download the complete desktop ZIP](https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-codex.zip) and extract the entire folder. Open **Start.html**. With Node.js 22+ and Codex CLI available, double-click **Install macOS.command** or **Install Windows.cmd** and press Enter to confirm. A terminal window opens automatically. No commands or package downloads are needed. The launchers are unsigned and system policies may block execution. Check the source and published checksums before running. The individual skill ZIP is included for clients that support skill import.
 
 The bridge runs on the same computer as the Dashboard. It exposes only pairing and the five Smart Rosary tools. It has no Chrome debugging permissions. Use Node.js 22+ and a trusted checkout. From this repository on macOS or Linux run
 
@@ -26,6 +28,10 @@ The code is valid for two minutes and at most five incorrect attempts. Pair only
 
 ## Maintain
 
-Edit `webmcp.js` and `skills/smartrosary-webmcp/` here. Use Node.js 22+ and Python 3.9+. Run `npm run build` to refresh the single-skill archive and `npm test` to verify its contents and the browser helpers. Commit the ZIP with the sources. The Dashboard and How-to builds consume the same repository revision. Refresh both consumers before publishing changes. Run the Rosary Lab offline browser and SD checks before release.
+Edit `webmcp.js` and `skills/smartrosary-webmcp/` here. Use Node.js 22+ and Python 3.9+. Run `npm run build` to refresh the single-skill archive and `npm test` to verify its contents and the browser helpers. Commit the ZIP with the sources. The Dashboard build pins the browser module. The installer, landing page and How-to link to the latest stable release assets. Run the Rosary Lab offline browser and SD checks before release.
 
 See the [SmartRosary license](LICENSE).
+
+## Skill releases
+
+Pushes to main and pull requests stage the verified single-skill ZIP. For a stable release, set the version in the root `package.json`, build and commit the skill and push a matching `vMAJOR.MINOR.PATCH` tag on that commit. After the tests, GitHub Actions publishes the ZIP and its SHA-256 checksum. The [installer](https://drlechk.github.io/smartrosary-web-installer/) uses the [latest stable ZIP](https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-webmcp.zip). The same release contains the desktop ZIP with the bundled bridge. Build it locally with `npm run bundle --prefix bridge` and check it with `npm run test:bundle --prefix bridge` after installing the bridge dependencies.

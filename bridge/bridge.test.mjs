@@ -8,7 +8,7 @@ import {WebSocket} from 'ws';
 
 test('local MCP pairing, origin, allowed tools, single in-flight call and revocation', {timeout:15000},async t=>{
   const client=new Client({name:'bridge-test',version:'1'});
-  await client.connect(new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('./server.mjs',import.meta.url))]}));
+  await client.connect(new StdioClientTransport({command:process.execPath,args:[process.env.SMARTROSARY_TEST_SERVER || fileURLToPath(new URL('./server.mjs',import.meta.url))]}));
   t.after(()=>client.close());
   const call=async(name,args={})=>JSON.parse((await client.callTool({name,arguments:args})).content[0].text);
   const names=(await client.listTools()).tools.map(t=>t.name);

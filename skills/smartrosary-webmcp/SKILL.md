@@ -31,7 +31,7 @@ Use Gregorian dates YYYY-MM-DD in 2020–2099, mystery `joyful`, `luminous`, `so
 {"title":"Peace","slot":3,"startDate":"2027-05-01","endDate":"2027-05-31","mystery":"luminous","part":2}
 ```
 
-If the client cannot call the tool, offer only the requested JSON arguments for the Dashboard's WebMCP request field when available. Ask the user to review the matching title, dates and mystery. Say the change is prepared until the Dashboard confirms it. Never silently substitute USB commands or manual edits.
+If the client cannot call the tool, explain the limitation and describe the requested dates and mystery in everyday language. The user can set them in the Dashboard’s Intention planner. A draft does not change the device. Never silently substitute USB commands or manual edits.
 
 Only report a verified schedule after a `verified` result. For `cancelled`, stop. For `unavailable`, check the connection, exact title, slot, saved drafts and end-date support. For an interrupted or unverified write, reconnect and inspect the schedule before doing anything else. Never automatically repeat a write.
 

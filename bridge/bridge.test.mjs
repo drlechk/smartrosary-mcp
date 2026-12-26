@@ -12,7 +12,7 @@ test('local MCP pairing, origin, allowed tools, single in-flight call and revoca
   t.after(()=>client.close());
   const call=async(name,args={})=>JSON.parse((await client.callTool({name,arguments:args})).content[0].text);
   const names=(await client.listTools()).tools.map(t=>t.name);
-  assert.equal(names.length,6);
+  assert.equal(names.length,15);
   assert.equal((await call('smartrosary_device_status')).status,'not_paired');
   assert.equal((await call('arbitrary')).status,'invalid_request');
   const [port,pin]=(await call('smartrosary_pair')).code.split('-');
@@ -37,6 +37,12 @@ test('local MCP pairing, origin, allowed tools, single in-flight call and revoca
   ws.send(JSON.stringify({id:'stale',ok:true,value:'incorrect'}));
   ws.send(JSON.stringify({id,ok:true,value:{sdReady:false}}));
   assert.deepEqual(await request,{sdReady:false});
+  assert.equal((await call('smartrosary_dashboard_action',{ref:'button'})).status,'invalid_request');
+  const view=call('smartrosary_dashboard_view',{section:'files'});
+  const requestView=JSON.parse((await once(ws,'message'))[0]);
+  assert.deepEqual(requestView.args,{section:'files'});
+  ws.send(JSON.stringify({id:requestView.id,ok:true,value:{status:'cancelled'}}));
+  assert.equal((await view).status,'cancelled');
   const waiting=call('smartrosary_install_intention_package',{packageId:'test'});
   await once(ws,'message');
   ws.close();

@@ -13,7 +13,7 @@ const pairTool = {
   description: 'Only when asked to pair or reconnect, create a single-use local code for Settings → WebMCP → Local MCP in the connected Smart Rosary Dashboard. The user enters it within two minutes. Never save the code.',
   inputSchema: {type:'object',properties:{},additionalProperties:false}
 };
-const server = new Server({name:'smartrosary',version:'1.0.0'}, {capabilities:{tools:{}}});
+const server = new Server({name:'smartrosary',version:'1.1.0'}, {capabilities:{tools:{}}});
 const result = (value, isError=false) => ({isError,content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = status => result({status},true);
 let listener, peer, pending;

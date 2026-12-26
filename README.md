@@ -1,6 +1,6 @@
 # Smart Rosary WebMCP
 
-This repository supplies the five browser tools for the [Dashboard](https://drlechk.github.io/smartrosary-dashboard/) and the **Smart Rosary** skill for AI assistants.
+This repository supplies 14 browser tools for the [Dashboard](https://drlechk.github.io/smartrosary-dashboard/) and the **Smart Rosary** skill for AI assistants.
 
 [Download the skill ZIP](https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-webmcp.zip) · [Read the instructions](skills/smartrosary-webmcp/SKILL.md) · [Setup and examples](https://drlechk.github.io/smartrosary-howto/howto/dashboard-en.html#webmcp-skill)
 
@@ -8,13 +8,13 @@ This repository supplies the five browser tools for the [Dashboard](https://drle
 
 Upload the single-skill ZIP where supported. For folder imports such as Gemini Apps, extract it and select the inner `smartrosary-webmcp` directory containing `SKILL.md`. For local discovery copy this directory into your client's skills folder. Keep `agents/` and `assets/` alongside `SKILL.md`. The PNG and SVG use the Dashboard mark. Clients choose whether to display custom icons.
 
-Connect the Rosary in the Dashboard and grant WebMCP access for that session. The skill alone provides no access to the browser. Do not enter the Dashboard URL as a remote MCP endpoint. Start with a read-only battery query. The two write tools require confirmation in the Dashboard.
+Connect the Rosary in the Dashboard and grant WebMCP access for that session. The skill alone provides no access to the browser. Do not enter the Dashboard URL as a remote MCP endpoint. Start with a read-only battery query. Private reads and each action require confirmation in the Dashboard. See the [tool guide](skills/smartrosary-webmcp/SKILL.md) for dashboard workflows, remote control and limits.
 
 ## Optional local bridge for Codex
 
 [Download the complete desktop ZIP](https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-codex.zip) and extract the entire folder. Open **Start.html**. With Node.js 22+ and Codex CLI available, double-click **Install macOS.command** or **Install Windows.cmd** and press Enter to confirm. A terminal window opens automatically. No commands or package downloads are needed. The launchers are unsigned and system policies may block execution. Check the source and published checksums before running. The individual skill ZIP is included for clients that support skill import.
 
-The bridge runs on the same computer as the Dashboard. It exposes only pairing and the five Smart Rosary tools. It has no Chrome debugging permissions. Use Node.js 22+ and a trusted checkout. From this repository on macOS or Linux run
+The bridge runs on the same computer as the Dashboard. It exposes only pairing and the registered Smart Rosary tools. It has no Chrome debugging permissions. Use Node.js 22+ and a trusted checkout. From this repository on macOS or Linux run
 
 ```sh
 npm ci --ignore-scripts --prefix bridge

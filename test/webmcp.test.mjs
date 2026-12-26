@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { deviceStatus, prayerCounts, scheduleInput } from '../webmcp.js';
+import { validateRequest, deviceStatus, prayerCounts, scheduleInput } from '../webmcp.js';
 
 test('WebMCP schedules one intention with strict inclusive UTC dates and firmware mystery IDs', () => {
   const request = { title:'Grudzień 2026', slot:2, startDate:'2026-12-01', endDate:'2026-12-31', mystery:'luminous', part:2 };
@@ -33,12 +33,12 @@ test('WebMCP uses explicit projections and distinguishes missing data from zero'
   });
 });
 
-test('skill advertises all five tools and ships local icons', () => {
+test('skill advertises all registered tools and ships local icons', () => {
   const skill = 'skills/smartrosary-webmcp/';
   const read = name => readFileSync(skill+name,'utf8');
   const tools = text => [...new Set(text.match(/smartrosary_[a-z_]+/g))].sort();
   const names = tools(readFileSync('webmcp.js','utf8'));
-  assert.equal(names.length,5);
+  assert.equal(names.length,14);
   assert.deepEqual(tools(read('SKILL.md')), [...names,'smartrosary_pair'].sort());
   const meta = read('agents/openai.yaml');
   assert.match(meta,/display_name: "Smart Rosary"/);
@@ -51,4 +51,22 @@ test('skill advertises all five tools and ships local icons', () => {
   const svg = read('assets/smart-rosary.svg');
   assert.match(svg,/<svg .*viewBox="0 0 480 480"/);
   assert.doesNotMatch(svg,/<script|href=|<foreignObject/i);
+});
+
+test('extended requests accept only typed bounded values, no selectors or arbitrary commands',()=>{
+  const send=(name,args)=>validateRequest('smartrosary_'+name,args);
+  for(const [name,args] of [
+    ['remote_touch',{x:0,y:319,endX:1,endY:2}],['remote_key',{key:'center'}],
+    ['dashboard_view',{section:'files',page:0}],['dashboard_action',{ref:'a'.repeat(36),value:'false'}],
+    ['list_intentions',{includeText:true}],['history',{page:1}],['statistics',{}],['capabilities',{}],['live_view',{}]
+  ]) {
+    assert.deepEqual(send(name,args),args);
+    assert.throws(()=>send(name,{...args,force:true}));
+  }
+  for(const [name,args] of [
+    ['remote_key',{key:'delete'}],['remote_touch',{x:320,y:100}],['remote_touch',{x:0,y:0,endY:2}],
+    ['dashboard_view',{section:'debug'}],['dashboard_action',{ref:'#webmcpAccess'}],
+    ['history',{page:-1}],['list_intentions',{includeText:'true'}]
+  ]) assert.throws(()=>send(name,args));
+  assert.equal(deviceStatus({},'wifi').connection,'wifi');
 });

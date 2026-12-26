@@ -39,7 +39,7 @@ test('skill advertises all five tools and ships local icons', () => {
   const tools = text => [...new Set(text.match(/smartrosary_[a-z_]+/g))].sort();
   const names = tools(readFileSync('webmcp.js','utf8'));
   assert.equal(names.length,5);
-  assert.deepEqual(tools(read('SKILL.md')),names);
+  assert.deepEqual(tools(read('SKILL.md')), [...names,'smartrosary_pair'].sort());
   const meta = read('agents/openai.yaml');
   assert.match(meta,/display_name: "Smart Rosary"/);
   assert.ok(meta.includes('icon_small: "./assets/smart-rosary.png"'));

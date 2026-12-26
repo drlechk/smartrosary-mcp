@@ -7,6 +7,6 @@
   "exports": "./webmcp.js",
   "scripts": {
     "build": "python3 scripts/package_skill.py",
-    "test": "python3 scripts/package_skill.py --check && node --test"
+    "test": "python3 scripts/package_skill.py --check && node --test test/*.test.mjs"
   }
 }

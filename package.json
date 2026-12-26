@@ -1,0 +1,12 @@
+{
+  "name": "smartrosary-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "exports": "./webmcp.js",
+  "scripts": {
+    "build": "python3 scripts/package_skill.py",
+    "test": "python3 scripts/package_skill.py --check && node --test"
+  }
+}

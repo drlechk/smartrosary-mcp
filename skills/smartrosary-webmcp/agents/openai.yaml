@@ -1,0 +1,6 @@
+interface:
+  display_name: "Smart Rosary"
+  short_description: "Check prayer counts and plan intentions with WebMCP"
+  icon_small: "./assets/smart-rosary.png"
+  icon_large: "./assets/smart-rosary.svg"
+  brand_color: "#0974CC"

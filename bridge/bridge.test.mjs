@@ -6,7 +6,7 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StdioClientTransport} from '@modelcontextprotocol/sdk/client/stdio.js';
 import {WebSocket} from 'ws';
 
-test('local MCP pairing, origin, allowed tools, single in-flight call and revocation', {timeout:15000},async t=>{
+for (const trusted of ['https://drlechk.github.io','smartrosary://desktop']) test(trusted+' local MCP pairing, origin, allowed tools, single in-flight call and revocation', {timeout:15000},async t=>{
   const client=new Client({name:'bridge-test',version:'1'});
   await client.connect(new StdioClientTransport({command:process.execPath,args:[process.env.SMARTROSARY_TEST_SERVER || fileURLToPath(new URL('./server.mjs',import.meta.url))]}));
   t.after(()=>client.close());
@@ -16,8 +16,8 @@ test('local MCP pairing, origin, allowed tools, single in-flight call and revoca
   assert.equal((await call('smartrosary_device_status')).status,'not_paired');
   assert.equal((await call('arbitrary')).status,'invalid_request');
   const [port,pin]=(await call('smartrosary_pair')).code.split('-');
-  const open=(origin='https://drlechk.github.io')=>new WebSocket('ws://127.0.0.1:'+port+'/smartrosary',{origin});
-  const bad=open('https://invalid.example');
+  const open=(origin=trusted)=>new WebSocket('ws://127.0.0.1:'+port+'/smartrosary',{origin});
+  const bad=open('http://127.0.0.1:17428');
   await once(bad,'error');
   const guess=open();
   await once(guess,'open');

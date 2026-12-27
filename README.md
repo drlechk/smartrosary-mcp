@@ -10,6 +10,10 @@ Upload the single-skill ZIP where supported. For folder imports such as Gemini A
 
 Connect the Rosary in the Dashboard and grant WebMCP access for that session. The skill alone provides no access to the browser. Do not enter the Dashboard URL as a remote MCP endpoint. Start with a read-only battery query. Private reads and each action require confirmation in the Dashboard. See the [tool guide](skills/smartrosary-webmcp/SKILL.md) for dashboard workflows, remote control and limits.
 
+## Smart Rosary Desktop
+
+In Smart Rosary Desktop, use Smart Rosary → MCP & Skill to export the bundled local bridge and skill. Extract the ZIP and use its setup instructions. On Linux run `node install.cjs` inside the extracted Smart Rosary folder with Node.js 22+ and Codex CLI. Keep the Desktop Dashboard open and use its WebMCP switch and pairing field. The local bridge works without Chrome. The app does not set up a client or authorize device access automatically.
+
 ## Optional local bridge for Codex
 
 [Download the complete desktop ZIP](https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-codex.zip) and extract the entire folder. Open **Start.html**. With Node.js 22+ and Codex CLI available, double-click **Install macOS.command** or **Install Windows.cmd** and press Enter to confirm. A terminal window opens automatically. No commands or package downloads are needed. The launchers are unsigned and system policies may block execution. Check the source and published checksums before running. The individual skill ZIP is included for clients that support skill import.

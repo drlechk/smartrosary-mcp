@@ -11,6 +11,10 @@ Reply in the user's language. Work with the connected tab at https://drlechk.git
 
 Ask the user to connect their Rosary, approve the connection on the device, open Settings and allow WebMCP for this session. Keep the same tab open. Discover the tools actually available in the client. A safe first check is `smartrosary_device_status` with no arguments. If the tools are unavailable, explain this before proposing a handoff. Do not infer a live connection from a URL, screenshot or previous answer.
 
+## Smart Rosary Desktop
+
+In Smart Rosary Desktop, use Smart Rosary → MCP & Skill to export the bundled local bridge and skill. Extract the ZIP and use its setup instructions. On Linux run `node install.cjs` inside the extracted Smart Rosary folder with Node.js 22+ and Codex CLI. Keep the Desktop Dashboard open and use its WebMCP switch and pairing field. The local bridge works without Chrome. The app does not set up a client or authorize device access automatically.
+
 ## Optional local Codex bridge
 
 If the user asks to pair the local Smart Rosary bridge and `smartrosary_pair` is available, call it once. Give the user the short-lived code to enter under Settings → WebMCP → Local MCP bridge in the connected Dashboard. They should use only a code they requested on this computer. Do not retain it. Wait for pairing before checking device status. A new session requires a fresh pairing. Never launch another browser or enable remote debugging. Do not initiate pairing automatically after a failed write.

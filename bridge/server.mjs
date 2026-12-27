@@ -6,14 +6,14 @@ import { WebSocketServer, WebSocket } from 'ws';
 import { browserTools, validateRequest } from '../webmcp.js';
 
 const host = '127.0.0.1';
-const origin = 'https://drlechk.github.io';
+const origins = new Set(['https://drlechk.github.io', 'smartrosary://desktop']);
 const pairName = 'smartrosary_pair';
 const pairTool = {
   name: pairName,
   description: 'Only when asked to pair or reconnect, create a single-use local code for Settings → WebMCP → Local MCP in the connected Smart Rosary Dashboard. The user enters it within two minutes. Never save the code.',
   inputSchema: {type:'object',properties:{},additionalProperties:false}
 };
-const server = new Server({name:'smartrosary',version:'1.1.0'}, {capabilities:{tools:{}}});
+const server = new Server({name:'smartrosary',version:'1.1.1'}, {capabilities:{tools:{}}});
 const result = (value, isError=false) => ({isError,content:[{type:'text',text:JSON.stringify(value)}]});
 const failure = status => result({status},true);
 let listener, peer, pending;
@@ -37,7 +37,7 @@ async function pair() {
   const wss = new WebSocketServer({
     host, port:0, path:'/smartrosary', maxPayload:256*1024, perMessageDeflate:false,
     verifyClient: ({req}) => listener===wss && !peer && wss.clients.size < 5 &&
-      req.headers.origin===origin && req.headers.host===host+':'+wss.address().port
+      origins.has(req.headers.origin) && req.headers.host===host+':'+wss.address().port
   });
   listener = wss;
   wss.on('connection', socket => {

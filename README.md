@@ -10,6 +10,8 @@ Upload the single-skill ZIP where supported. For folder imports such as Gemini A
 
 Connect the Rosary in the Dashboard and grant WebMCP access for that session. The skill alone provides no access to the browser. Do not enter the Dashboard URL as a remote MCP endpoint. Start with a read-only battery query. Private reads and each action require confirmation in the Dashboard. See the [tool guide](skills/smartrosary-webmcp/SKILL.md) for dashboard workflows, remote control and limits.
 
+For example, to find an intention image, open the matching picker in `intentions`, inspect `dialog`, then use `smartrosary_dashboard_action` on the search field with a name or filename. Get fresh refs. Stop before choosing unless asked to save. A tile with `effect=save_image` writes immediately. Check the status in the section summary for device confirmation. A dispatched action alone does not confirm storage. Use `repeat_image` only on a separate explicit request. Never retry an uncertain write. Local search also works through the paired bridge.
+
 ## Smart Rosary Desktop
 
 In Smart Rosary Desktop, use Smart Rosary → MCP & Skill to export the bundled local bridge and skill. Extract the ZIP and use its setup instructions. On Linux run `node install.cjs` inside the extracted Smart Rosary folder with Node.js 22+ and Codex CLI. Keep the Desktop Dashboard open and use its WebMCP switch and pairing field. The local bridge works without Chrome. The app does not set up a client or authorize device access automatically.
